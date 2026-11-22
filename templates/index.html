@@ -307,9 +307,9 @@
                             <div class="space-y-1">
                                 <div class="flex justify-between text-xs">
                                     <span class="font-bold text-slate-700">WAZ (Weight-for-Age)</span>
-                                    <span id="wazBadge" class="font-mono font-bold text-rose-600">-3.50</span>
+                                    <span id="wazBadge" class="font-mono font-bold text-rose-600">-4.24</span>
                                 </div>
-                                <input type="number" id="wazInput" name="waz" step="0.01" min="-6.0" max="6.0" value="-3.5" required
+                                <input type="number" id="wazInput" name="waz" step="0.01" min="-6.0" max="6.0" value="-4.24" required
                                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-semibold text-slate-900 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
                                        oninput="updateZBadges();">
                             </div>
@@ -318,9 +318,9 @@
                             <div class="space-y-1">
                                 <div class="flex justify-between text-xs">
                                     <span class="font-bold text-slate-700">HAZ (Height-for-Age / Stunting)</span>
-                                    <span id="hazBadge" class="font-mono font-bold text-amber-600">-1.50</span>
+                                    <span id="hazBadge" class="font-mono font-bold text-amber-600">-0.69</span>
                                 </div>
-                                <input type="number" id="hazInput" name="haz" step="0.01" min="-6.0" max="6.0" value="-1.5" required
+                                <input type="number" id="hazInput" name="haz" step="0.01" min="-6.0" max="6.0" value="-0.69" required
                                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-semibold text-slate-900 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
                                        oninput="updateZBadges();">
                             </div>
@@ -329,9 +329,9 @@
                             <div class="space-y-1">
                                 <div class="flex justify-between text-xs">
                                     <span class="font-bold text-slate-700">WHZ (Weight-for-Height / Wasting)</span>
-                                    <span id="whzBadge" class="font-mono font-bold text-rose-600">-3.80</span>
+                                    <span id="whzBadge" class="font-mono font-bold text-rose-600">-5.87</span>
                                 </div>
-                                <input type="number" id="whzInput" name="whz" step="0.01" min="-6.0" max="6.0" value="-3.8" required
+                                <input type="number" id="whzInput" name="whz" step="0.01" min="-6.0" max="6.0" value="-5.87" required
                                        class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-semibold text-slate-900 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none transition"
                                        oninput="updateZBadges();">
                             </div>
@@ -780,9 +780,9 @@
                 area_noakhali: "1",
                 weight: 7.5,
                 height: 85.0,
-                waz: -3.50,
-                haz: -1.50,
-                whz: -3.80,
+                waz: -4.24,
+                haz: -0.69,
+                whz: -5.87,
                 model_name: "logistic_regression"
             },
             normal: {
@@ -815,7 +815,7 @@
 
             if (currentSet === 'c') {
                 const autoToggle = document.getElementById('autoComputeToggle');
-                if (autoToggle) autoToggle.checked = false;
+                if (autoToggle) autoToggle.checked = true;
                 document.getElementById('wazInput').value = p.waz;
                 document.getElementById('hazInput').value = p.haz;
                 document.getElementById('whzInput').value = p.whz;
@@ -871,6 +871,7 @@
             selectFeatureSet('c');
             updateAgeHint();
             updateZBadges();
+            autoComputeWHO();
             checkBackendHealth();
             // Periodic health polling every 10 seconds
             setInterval(checkBackendHealth, 10000);
